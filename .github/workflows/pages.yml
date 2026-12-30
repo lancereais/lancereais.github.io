@@ -3,7 +3,7 @@ name: Publicar o site
 on:
   push:
     branches: [main]
-    paths: [site.zip]
+    paths: [site.zip, ocr.zip]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,7 @@ jobs:
         with:
           persist-credentials: false
       - run: unzip -q site.zip -d _site
+      - run: unzip -q -o ocr.zip -d _site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
